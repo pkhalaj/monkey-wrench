@@ -1,0 +1,40 @@
+name: chimp_cpu
+channels:
+  - conda-forge
+  - conda-pypi
+  - nodefaults
+dependencies:
+  - python>=3.14
+  - pytorch-cpu
+  - torchvision
+  - torchaudio
+  - dask>=2025.2
+  - numpy>=2
+  - scipy
+  - cfgrib
+  - netcdf4
+  - h5netcdf
+  - h5py
+  - pyspectral
+  - cartopy
+  - llvm-openmp
+  - lightning
+  - protobuf
+  - geopandas
+  - aiohttp
+  - loguru
+  - pydantic
+  - satpy
+  - conda-pypi::sshfs
+  - conda-pypi::requests
+  - conda-pypi::eumdac>=4.0.0
+  - conda-pypi::fsspec
+  - pip
+  - pip:
+    - "git+https://github.com/see-geo/pansat@8aa5b76d3551b45042d8c16e52de1896fb4d3632"
+    - "git+https://github.com/simonpf/pytorch_retrieve@cbe1d0692b5903e747fc1f1675b24980861c9f2a"
+    - "git+https://github.com/simonpf/chimp@937f386bc2d250a3681c4e14a2967f405a1fd0c1"
+    - posttroll
+    - pytroll-runner
+    - pytroll-monitor
+    - pytroll-db
