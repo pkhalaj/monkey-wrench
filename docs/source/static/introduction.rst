@@ -48,4 +48,3 @@ Example use cases of **Monkey Wrench**:
 .. _MSB: https://www.msb.se
 .. |checked| unicode:: U+2611
 .. |unchecked| unicode:: U+2610
-
