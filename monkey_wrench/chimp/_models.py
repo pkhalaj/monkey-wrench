@@ -4,6 +4,7 @@ from typing import Callable, Literal, Self
 from uuid import uuid4
 
 from loguru import logger
+from netCDF4 import Dataset
 from pydantic import FilePath, NonNegativeInt, PositiveInt, model_validator
 
 from monkey_wrench.date_time import ChimpFilePathParser
@@ -24,6 +25,7 @@ class ChimpRetrieval(
     ModelFile
 ):
     """Pydantic model for CHIMP retrievals."""
+    model_version: str
     device: Literal["cpu", "cuda"] = "cpu"
     sequence_length: NonNegativeInt = 16
     temporal_overlap: NonNegativeInt = 0
@@ -87,12 +89,16 @@ class ChimpRetrieval(
 
             last_snapshot = ChimpFilePathParser.parse(batch[-1])
             datetime_directory = self.create_datetime_directory(last_snapshot)
+            output_filename_last_snapshot = str(output_filename_from_datetime(last_snapshot))
+
+            with Dataset(Path(tmp_dir) / output_filename_last_snapshot, mode="r+") as nc:
+                nc.setncattr("model_version", self.model_version)
 
             copied_files = copy_files_between_directories(
                 Path(tmp_dir),
                 datetime_directory,
                 Pattern(
-                    sub_strings=str(output_filename_from_datetime(last_snapshot))
+                    sub_strings=output_filename_last_snapshot
                 )
             )
 
