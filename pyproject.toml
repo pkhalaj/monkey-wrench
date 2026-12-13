@@ -29,7 +29,8 @@ dependencies = [
     "pydantic",
     "pyresample",
     "requests",
-    "satpy"
+    "satpy",
+    "netcdf4"
 ]
 
 [project.optional-dependencies]
