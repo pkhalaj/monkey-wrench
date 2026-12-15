@@ -13,6 +13,7 @@
 .idea/
 __pycache__/
 _build/
+_playground/
 build/
 env/
 venv/

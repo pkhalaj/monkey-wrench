@@ -1,4 +1,4 @@
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -44,7 +44,7 @@ def test_EumetsatAPI_raise():
 
 
 def test_EumetsatAPI_get_token(get_token_or_skip):
-    assert get_token_or_skip.expiration > datetime.now()
+    assert get_token_or_skip.expiration > datetime.now(timezone.utc)
 
 
 # ======================================================
