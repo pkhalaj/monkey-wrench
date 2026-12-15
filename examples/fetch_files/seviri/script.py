@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from pathlib import Path
 
-from satpy.readers.seviri_base import CHANNEL_NAMES
+from satpy.readers.core.seviri import CHANNEL_NAMES
 
 from monkey_wrench.date_time import DateTimePeriod, SeviriIDParser
 from monkey_wrench.input_output import Reader
