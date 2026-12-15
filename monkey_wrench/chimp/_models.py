@@ -1,4 +1,5 @@
 import tempfile
+import warnings
 from pathlib import Path
 from typing import Callable, Literal, Self
 from uuid import uuid4
@@ -17,6 +18,11 @@ from monkey_wrench.input_output import (
 )
 from monkey_wrench.input_output.seviri import seviri_extension_context
 from monkey_wrench.query import Collection, List
+
+warnings.filterwarnings(
+    "ignore",
+    message="In CPU autocast, but the target dtype is not supported.*"
+)
 
 
 class ChimpRetrieval(
@@ -90,16 +96,16 @@ class ChimpRetrieval(
             last_snapshot = ChimpFilePathParser.parse(batch[-1])
             datetime_directory = self.create_datetime_directory(last_snapshot)
             output_filename_last_snapshot = str(output_filename_from_datetime(last_snapshot))
+            output_filepath_last_snapshot = Path(tmp_dir) / output_filename_last_snapshot
 
-            with Dataset(Path(tmp_dir) / output_filename_last_snapshot, mode="r+") as nc:
-                nc.setncattr("model_version", self.model_version)
+            if output_filepath_last_snapshot.exists():
+                with Dataset(output_filepath_last_snapshot, mode="r+") as nc:
+                    nc.setncattr("model_version", self.model_version)
 
             copied_files = copy_files_between_directories(
                 Path(tmp_dir),
                 datetime_directory,
-                Pattern(
-                    sub_strings=output_filename_last_snapshot
-                )
+                Pattern(sub_strings=output_filename_last_snapshot)
             )
 
             match len(copied_files):
@@ -108,4 +114,4 @@ class ChimpRetrieval(
                 case 1:
                     logger.success("Successfully performed a retrieval.")
                 case n:
-                    logger.error(f"Expected a single file for the retrieval but copied {n} files. Batch: {batch}")
+                    logger.warning(f"Expected a single file for the retrieval but copied {n} files. Batch: {batch}")
