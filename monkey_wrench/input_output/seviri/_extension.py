@@ -27,7 +27,7 @@ CHANNEL_NAMES = [
 """Names of SEVIRI channels.
 
 Warning:
-    The order of channels matter. As a result, using ``satpy.readers.seviri_base.CHANNEL_NAMES.values()`` does not
+    The order of channels matter. As a result, using ``satpy.readers.core.seviri.CHANNEL_NAMES.values()`` does not
     work! It has the correct channels but not according to the required order!
 """
 
